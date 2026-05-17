@@ -1,0 +1,62 @@
+[project]
+name = "mlops"
+version = "0.1.0"
+description = "ML pipeline for image classification fine-tuning on AWS SageMaker"
+requires-python = ">=3.10"
+dependencies = [
+    "sagemaker<3",
+    "boto3",
+    "python-dotenv",
+    "pydantic>=2.0,<3.0",
+    "PyYAML>=6.0,<7.0",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8",
+]
+eda = [
+    "jupyterlab>=4.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "Pillow>=10.0",
+    "pandas>=2.0",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "RUF002", # ambiguous full-width characters in docstrings (Japanese docs)
+    "RUF003", # ambiguous full-width characters in comments (Japanese docs)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "dataprep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["training_job", "tools"]
+
+[tool.coverage.run]
+source = ["training_job/src", "training_job/tools", "tools/dataprep"]
+omit = ["training_job/run_sagemaker_train.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
