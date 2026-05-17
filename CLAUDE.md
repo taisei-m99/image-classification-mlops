@@ -6,8 +6,7 @@ AWS SageMaker 上で画像分類モデル（TensorFlow/Keras）をファイン�
 
 ## 開発環境ルール
 
-- パッケージ管理は `uv` を使用（`pip` 禁止）
-- `run_sagemaker_train.py` はローカルから実行しない（SageMaker ジョブは手動起動）
+- パッケージ管理は `uv` を使用
 - テスト実行: `uv run pytest tests/ -v`
 - カバレッジ: `uv run pytest tests/ --cov --cov-report=term-missing`
 

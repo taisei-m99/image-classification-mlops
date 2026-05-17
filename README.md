@@ -1,6 +1,6 @@
 # mlops
 
-AWS SageMaker + WandB を使った画像分類モデルのファインチューニングパイプライン
+AWS SageMaker + WandB を使った画像分類モデルのファインチューニングパイプライン  
 データ準備（crop・S3 アップロード）から SageMaker 学習ジョブ起動・実験管理までをカバーする
 
 <br>
