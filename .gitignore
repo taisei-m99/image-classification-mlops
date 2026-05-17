@@ -153,9 +153,3 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
-
-# Internal planning artifacts (not part of portfolio history)
-docs/superpowers/
-
-# Backup of pre-refactor git history (temporary, deleted after verification)
-.git.bak/
