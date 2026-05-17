@@ -1,0 +1,27 @@
+dataset: stanfordcars
+
+model: efficientnetv2_b0
+
+data_channels:
+  - train
+  - test
+
+wandb:
+  project_task: "image-classification"
+  group: "sample-group" 
+
+hyperparameters:
+  img_size: [224, 224]
+  batch_size: 32
+  epochs: 2
+  warmup_epochs: 1
+  base_lr: 3.0e-4
+  finetune_lr: 1.0e-5
+  dropout: 0.2
+  weight_decay: 1.0e-4
+  mixup_alpha: 0.2
+  mixup_prob: 0.5
+  seed: 42
+  early_stopping_patience: 5
+  reduce_lr_patience: 3
+
